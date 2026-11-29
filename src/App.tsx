@@ -319,7 +319,7 @@ export function App() {
         return <Wellness />;
 
       case "Settings":
-        return <Settings />;
+        return <Settings userName={userName} onSaveName={setUserName} />;
 
       default:
         return null;
