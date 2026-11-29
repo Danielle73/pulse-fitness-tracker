@@ -21,6 +21,10 @@ export function App() {
   const [range, setRange] = useState<Range>("This week");
   const [section, setSection] = useState<Section>("Overview");
 
+  const [userName, setUserName] = useState<string>(() =>
+    getStoredData<string>("userName", ""),
+  );
+
   const [activities, setActivities] = useState<ActivityType[]>([]);
 
   useEffect(() => {
@@ -50,6 +54,10 @@ export function App() {
   useEffect(() => {
     saveData("stepEntries", stepEntries);
   }, [stepEntries]);
+
+  useEffect(() => {
+    saveData("userName", userName);
+  }, [userName]);
 
   function saveSteps(date: string, steps: number) {
     setStepEntries((currentEntries) => {
@@ -227,34 +235,33 @@ export function App() {
     }
   }
 
-  
   async function updateActivity(updatedActivity: ActivityType) {
     try {
-    const response = await fetch(`/api/activities/${updatedActivity.id}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name: updatedActivity.name,
-        duration: updatedActivity.duration,
-      }),
-    });
-    if (!response.ok) {
-      throw new Error("Failed to update activity.");
+      const response = await fetch(`/api/activities/${updatedActivity.id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: updatedActivity.name,
+          duration: updatedActivity.duration,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error("Failed to update activity.");
+      }
+      const updatedActivityFromServer: ActivityType = await response.json();
+      setActivities((currentActivities) =>
+        currentActivities.map((activity) =>
+          activity.id === updatedActivityFromServer.id
+            ? updatedActivityFromServer
+            : activity,
+        ),
+      );
+    } catch (error) {
+      console.error("Error updating activity:", error);
     }
-    const updatedActivityFromServer: ActivityType = await response.json();
-    setActivities((currentActivities) =>
-      currentActivities.map((activity) =>
-        activity.id === updatedActivityFromServer.id
-          ? updatedActivityFromServer
-          : activity,
-      ),
-    );
-  } catch (error) {
-    console.error("Error updating activity:", error);
-  } 
-}
+  }
 
   const activeDays = new Set(
     filteredActivities.map((activity) =>
@@ -323,7 +330,7 @@ export function App() {
     <div className="app">
       <Sidebar section={section} setSection={setSection} />
       <main>
-        <AppHeader section={section} range={range} onRangeChange={setRange} />
+        <AppHeader section={section} range={range} onRangeChange={setRange} userName={userName} />
 
         {renderPage()}
       </main>
