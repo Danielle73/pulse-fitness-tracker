@@ -4,19 +4,21 @@ type AppHeaderProps = {
   section: string;
   range: Range;
   onRangeChange: (range: Range) => void;
+  userName: string;
 };
 
 function AppHeader({
   section,
   range,
   onRangeChange,
+  userName,
 }: AppHeaderProps) {
   return (
     <header>
       <div>
         <p className="eyebrow">{section} · Tuesday, June 18, 2024</p>
         <h1>
-          Good morning, Alex <span aria-hidden="true">👋</span>
+          Good morning, {userName || 'Pal'} <span aria-hidden="true">👋</span>
         </h1>
       </div>
 
