@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { Range } from "../../types/dashboard";
 
 type AppHeaderProps = {
@@ -7,12 +8,36 @@ type AppHeaderProps = {
   userName: string;
 };
 
+function getGreeting() {
+ const hour = new Date().getHours();
+
+  if (hour >= 5 && hour < 12) {
+    return "Good morning";
+  }
+
+  if (hour >= 12 && hour < 17) {
+    return "Good afternoon";
+  }
+
+  return "Good evening";
+}
+
 function AppHeader({
   section,
   range,
   onRangeChange,
   userName,
 }: AppHeaderProps) {
+
+  const [greeting, setGreeting] = useState(getGreeting);
+
+  useEffect(() => {
+  const interval = setInterval(() => {
+    setGreeting(getGreeting());
+  }, 60 * 1000);
+
+  return () => clearInterval(interval);
+}, []);
 
   const displayName = userName.trim() || "Pal";
 
@@ -27,7 +52,7 @@ function AppHeader({
       <div>
         <p className="eyebrow">{section} · Tuesday, June 18, 2024</p>
         <h1>
-          Good morning, {displayName} <span aria-hidden="true">👋</span>
+          {greeting}, {displayName} <span aria-hidden="true">👋</span>
         </h1>
       </div>
 
