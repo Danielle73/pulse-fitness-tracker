@@ -13,12 +13,21 @@ function AppHeader({
   onRangeChange,
   userName,
 }: AppHeaderProps) {
+
+  const displayName = userName.trim() || "Pal";
+
+  const userInitials = displayName
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((name) => name[0].toUpperCase())
+    .join("");
+
   return (
     <header>
       <div>
         <p className="eyebrow">{section} · Tuesday, June 18, 2024</p>
         <h1>
-          Good morning, {userName || 'Pal'} <span aria-hidden="true">👋</span>
+          Good morning, {displayName} <span aria-hidden="true">👋</span>
         </h1>
       </div>
 
@@ -37,7 +46,7 @@ function AppHeader({
           </select>
         </label>
 
-        <div className="avatar">AS</div>
+        <div className="avatar">{userInitials}</div>
       </div>
     </header>
   );
