@@ -47,6 +47,13 @@ function AppHeader({
     .map((name) => name[0].toUpperCase())
     .join("");
 
+  const currentDate = new Date().toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
   return (
     <header>
       <div>
