@@ -57,7 +57,7 @@ function AppHeader({
   return (
     <header>
       <div>
-        <p className="eyebrow">{section} · Tuesday, June 18, 2024</p>
+        <p className="eyebrow">{section} · {currentDate}</p>
         <h1>
           {greeting}, {displayName} <span aria-hidden="true">👋</span>
         </h1>
