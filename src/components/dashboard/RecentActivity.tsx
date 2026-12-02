@@ -172,6 +172,13 @@ function RecentActivity({
               </td>
             </tr>
           ))}
+          {activities.length === 0 && (
+            <tr>
+              <td colSpan={6}>
+                No activities yet. Add your first workout to get started!
+              </td>
+            </tr>
+          )}
         </tbody>
       </table>
     </section>
