@@ -145,7 +145,15 @@ function RecentActivity({
               <td>
                 <button
                   className="primary-button"
-                  onClick={() => onDeleteActivity(activity.id)}
+                  onClick={() => {
+                    const confirmed = window.confirm(
+                      `Are you sure you want to delete this ${activity.name} activity?`,
+                    );
+
+                    if (confirmed) {
+                      onDeleteActivity(activity.id);
+                    }
+                  }}
                 >
                   Delete
                 </button>
