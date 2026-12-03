@@ -23,11 +23,13 @@ function Settings({ userName, onSaveName }: SettingsProps) {
   }
 
   return (
-    <section className="card panel">
+    <section className="card panel settings-panel">
       <h2>Settings</h2>
-      <p>Manage your application preferences here.</p>
+      <p className="settings-description">
+        Manage your application preferences here.
+      </p>
 
-      <div>
+      <div className="settings-form">
         <label htmlFor="userName">Your name</label>
         <input
           id="userName"
@@ -36,8 +38,19 @@ function Settings({ userName, onSaveName }: SettingsProps) {
           onChange={(event) => setNameInput(event.target.value)}
           placeholder="Enter your name"
         />
-        <button type="button" onClick={handleSaveName}>Save</button>
-        <p role="status">{savedMessage}</p>
+        <button
+          className="primary-button"
+          type="button"
+          onClick={handleSaveName}
+        >
+          Save
+        </button>
+        <p
+          className={`settings-status${savedMessage === "Name cannot be empty." ? " error" : ""}`}
+          role="status"
+        >
+          {savedMessage}
+        </p>
       </div>
     </section>
   );
