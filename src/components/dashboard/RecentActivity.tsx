@@ -91,7 +91,8 @@ function RecentActivity({
       </div>
       <div className="activity-filters">
         <button
-          className={selectedFilter === "All" ? "active" : ""}
+          className={`activity-filter${selectedFilter === "All" ? " active" : ""}`}
+          type="button"
           onClick={() => setSelectedFilter("All")}
         >
           All
@@ -100,7 +101,8 @@ function RecentActivity({
         {activityOptions.map((activity) => (
           <button
             key={activity.name}
-            className={selectedFilter === activity.name ? "active" : ""}
+            className={`activity-filter${selectedFilter === activity.name ? " active" : ""}`}
+            type="button"
             onClick={() => setSelectedFilter(activity.name)}
           >
             {activity.name}
@@ -167,32 +169,35 @@ function RecentActivity({
                 <span className="pill">Completed</span>
               </td>
               <td>
-                <button
-                  className="primary-button"
-                  onClick={() => {
-                    const confirmed = window.confirm(
-                      `Are you sure you want to delete this ${activity.name} activity?`,
-                    );
+                <div className="activity-actions">
+                  <button
+                    className="activity-action activity-action-delete"
+                    type="button"
+                    onClick={() => {
+                      const confirmed = window.confirm(
+                        `Are you sure you want to delete this ${activity.name} activity?`,
+                      );
 
-                    if (confirmed) {
-                      onDeleteActivity(activity.id);
-                    }
-                  }}
-                >
-                  Delete
-                </button>
-                <button
-                  className="primary-button"
-                  type="button"
-                  onClick={() => {
-                    setEditingActivity(activity);
-                    setActivityType(activity.name);
-                    setDuration(String(activity.duration));
-                    setIsAddingActivity(true);
-                  }}
-                >
-                  Edit
-                </button>
+                      if (confirmed) {
+                        onDeleteActivity(activity.id);
+                      }
+                    }}
+                  >
+                    Delete
+                  </button>
+                  <button
+                    className="activity-action activity-action-edit"
+                    type="button"
+                    onClick={() => {
+                      setEditingActivity(activity);
+                      setActivityType(activity.name);
+                      setDuration(String(activity.duration));
+                      setIsAddingActivity(true);
+                    }}
+                  >
+                    Edit
+                  </button>
+                </div>
               </td>
             </tr>
           ))}
