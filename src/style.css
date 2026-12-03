@@ -449,6 +449,137 @@ h2 {
 .primary-button:hover {
   background: #066d65;
 }
+.activity-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -4px 0 20px;
+}
+.activity-filter {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--surface);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease;
+}
+.activity-filter:hover {
+  border-color: #b6dfd8;
+  color: var(--teal-dark);
+  background: #f5fbfa;
+}
+.activity-filter.active {
+  border-color: var(--teal-dark);
+  color: #fff;
+  background: var(--teal-dark);
+}
+.activity-filter:focus-visible,
+.activity-action:focus-visible {
+  outline: 3px solid rgba(24, 169, 153, 0.3);
+  outline-offset: 2px;
+}
+.activity-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+}
+.activity-action {
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease;
+}
+.activity-action-edit {
+  border-color: #cce9e4;
+  color: var(--teal-dark);
+  background: #f0faf8;
+}
+.activity-action-edit:hover {
+  border-color: #a9d8d0;
+  background: #e4f5f1;
+}
+.activity-action-delete {
+  border-color: #f2d4d1;
+  color: #b5473b;
+  background: #fff7f6;
+}
+.activity-action-delete:hover {
+  border-color: #e8b8b2;
+  color: #96372d;
+  background: #ffefed;
+}
+.settings-description {
+  margin: 5px 0 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.settings-form {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) auto;
+  align-items: end;
+  gap: 8px 12px;
+  max-width: 520px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fbfcfd;
+}
+.settings-form label {
+  grid-column: 1 / -1;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.settings-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #dce4e8;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-size: 13px;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.settings-form input::placeholder {
+  color: #9aa8b0;
+}
+.settings-form input:focus-visible {
+  border-color: var(--teal);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(24, 169, 153, 0.16);
+}
+.settings-form button {
+  min-height: 39px;
+}
+.settings-status {
+  grid-column: 1 / -1;
+  min-height: 18px;
+  margin: 3px 0 0;
+  color: var(--teal-dark);
+  font-size: 12px;
+  font-weight: 650;
+}
+.settings-status.error {
+  color: #b5473b;
+}
 .activity-form {
   display: flex;
   align-items: flex-end;
