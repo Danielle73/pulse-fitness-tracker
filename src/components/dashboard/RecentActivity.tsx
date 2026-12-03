@@ -89,6 +89,24 @@ function RecentActivity({
           {isAddingActivity ? "Close" : "+ Add activity"}
         </button>
       </div>
+      <div className="activity-filters">
+        <button
+          className={selectedFilter === "All" ? "active" : ""}
+          onClick={() => setSelectedFilter("All")}
+        >
+          All
+        </button>
+
+        {activityOptions.map((activity) => (
+          <button
+            key={activity.name}
+            className={selectedFilter === activity.name ? "active" : ""}
+            onClick={() => setSelectedFilter(activity.name)}
+          >
+            {activity.name}
+          </button>
+        ))}
+      </div>
       {isAddingActivity && (
         <form className="activity-form" onSubmit={handleSubmit}>
           <label>
@@ -131,7 +149,7 @@ function RecentActivity({
           </tr>
         </thead>
         <tbody>
-          {activities.map((activity) => (
+          {filteredActivities.map((activity) => (
             <tr key={activity.id}>
               <td>
                 <div className="activity-name">
