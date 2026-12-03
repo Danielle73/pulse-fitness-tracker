@@ -22,6 +22,12 @@ function RecentActivity({
   const [activityType, setActivityType] = useState(activityOptions[0].name);
   const [duration, setDuration] = useState("");
   const [editingActivity, setEditingActivity] = useState<Activity | null>(null);
+  const [selectedFilter, setSelectedFilter] = useState("All");
+
+  const filteredActivities =
+    selectedFilter === "All"
+      ? activities
+      : activities.filter((activity) => activity.name === selectedFilter);
 
   function handleCloseForm() {
     setIsAddingActivity(false);
