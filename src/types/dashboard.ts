@@ -1,1 +1,1 @@
-export type Range = "This week" | "This month" | "This year";
+export type Range = "This week" | "This month" | "This year" | "All time";
