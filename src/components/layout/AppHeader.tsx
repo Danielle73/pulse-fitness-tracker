@@ -9,7 +9,7 @@ type AppHeaderProps = {
 };
 
 function getGreeting() {
- const hour = new Date().getHours();
+  const hour = new Date().getHours();
 
   if (hour >= 5 && hour < 12) {
     return "Good morning";
@@ -28,16 +28,15 @@ function AppHeader({
   onRangeChange,
   userName,
 }: AppHeaderProps) {
-
   const [greeting, setGreeting] = useState(getGreeting);
 
   useEffect(() => {
-  const interval = setInterval(() => {
-    setGreeting(getGreeting());
-  }, 60 * 1000);
+    const interval = setInterval(() => {
+      setGreeting(getGreeting());
+    }, 60 * 1000);
 
-  return () => clearInterval(interval);
-}, []);
+    return () => clearInterval(interval);
+  }, []);
 
   const displayName = userName.trim() || "Pal";
 
@@ -57,7 +56,9 @@ function AppHeader({
   return (
     <header>
       <div>
-        <p className="eyebrow">{section} · {currentDate}</p>
+        <p className="eyebrow">
+          {section} · {currentDate}
+        </p>
         <h1>
           {greeting}, {displayName} <span aria-hidden="true">👋</span>
         </h1>
@@ -68,12 +69,15 @@ function AppHeader({
           Range{" "}
           <select
             value={range}
-            onChange={(event) =>
-              onRangeChange(event.target.value as Range)
-            }
+            onChange={(event) => onRangeChange(event.target.value as Range)}
           >
-            {["This week", "This month", "This year"].map((item) => (
-              <option key={item}>{item}</option>
+            {(section === "Activity"
+              ? ["This week", "This month", "This year", "All time"]
+              : ["This week", "This month", "This year"]
+            ).map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
             ))}
           </select>
         </label>
