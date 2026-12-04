@@ -13,10 +13,7 @@ export function formatActivityDate(createdAt: string): string {
   });
 }
 
-export function isActivityInRange(
-  createdAt: string,
-  range: Range,
-): boolean {
+export function isActivityInRange(createdAt: string, range: Range): boolean {
   const activityDate = new Date(createdAt);
   const today = new Date();
 
@@ -39,21 +36,14 @@ export function isActivityInRange(
     endDate = new Date(startDate);
     endDate.setDate(endDate.getDate() + 7);
   } else if (range === "This month") {
-    startDate = new Date(
-      today.getFullYear(),
-      today.getMonth(),
-      1,
-    );
+    startDate = new Date(today.getFullYear(), today.getMonth(), 1);
 
-    endDate = new Date(
-      today.getFullYear(),
-      today.getMonth() + 1,
-      1,
-    );
-  } else {
-    // This year
+    endDate = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+  } else if (range === "This year") {
     startDate = new Date(today.getFullYear(), 0, 1);
     endDate = new Date(today.getFullYear() + 1, 0, 1);
+  } else {
+    return true;
   }
 
   return activityDate >= startDate && activityDate < endDate;
