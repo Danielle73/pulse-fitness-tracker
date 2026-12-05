@@ -1,7 +1,7 @@
-import type { Range } from "../types/dashboard";
+import type { OverviewRange } from "../types/dashboard";
 
 export const ranges: Record<
-  Range,
+  OverviewRange,
   { steps: string; minutes: string; goal: string; values: number[] }
 > = {
   "This week": {
