@@ -1,4 +1,4 @@
-import type { Range } from "../types/dashboard";
+import type { ActivityRange } from "../types/dashboard";
 
 export function parseMinutes(value: string): number {
   return value.endsWith("M")
@@ -13,7 +13,7 @@ export function formatActivityDate(createdAt: string): string {
   });
 }
 
-export function isActivityInRange(createdAt: string, range: Range): boolean {
+export function isActivityInRange(createdAt: string, range: ActivityRange): boolean {
   const activityDate = new Date(createdAt);
   const today = new Date();
 
