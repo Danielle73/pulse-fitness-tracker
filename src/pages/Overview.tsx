@@ -1,6 +1,7 @@
 import StatCard from "../components/dashboard/StatCard";
 import TrendChart from "../components/dashboard/TrendChart";
 import type { Activity } from "../types/activity";
+import type { OverviewRange } from "../types/dashboard";
 
 type OverviewProps = {
   steps: string;
@@ -8,7 +9,7 @@ type OverviewProps = {
   calories: number;
   activeDays: number;
   activeDaysMessage: string;
-  range: string;
+  range: OverviewRange;
   goal: string;
   values: number[];
   labels: string[];
