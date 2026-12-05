@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import type { Range } from "../../types/dashboard";
+import type { ActivityRange } from "../../types/dashboard";
 
 type AppHeaderProps = {
   section: string;
-  range: Range;
-  onRangeChange: (range: Range) => void;
+  range: ActivityRange;
+  onRangeChange: (range: ActivityRange) => void;
   userName: string;
 };
 
@@ -69,7 +69,7 @@ function AppHeader({
           Range{" "}
           <select
             value={range}
-            onChange={(event) => onRangeChange(event.target.value as Range)}
+            onChange={(event) => onRangeChange(event.target.value as ActivityRange)}
           >
             {(section === "Activity"
               ? ["This week", "This month", "This year", "All time"]
