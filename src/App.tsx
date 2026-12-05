@@ -7,7 +7,7 @@ import Activity from "./pages/Activity";
 import Wellness from "./pages/Wellness";
 import Settings from "./pages/Settings";
 import { activityOptions } from "./data/activityData";
-import type { Range } from "./types/dashboard";
+import type { OverviewRange, ActivityRange } from "./types/dashboard";
 import { ranges } from "./data/dashboardData";
 import { isActivityInRange } from "./utils/formatters";
 import { getActiveDaysMessage } from "./utils/dashboardHelpers";
@@ -18,7 +18,12 @@ import StepTracker from "./components/dashboard/StepTracker";
 import { getStoredData, saveData } from "./utils/storage";
 
 export function App() {
-  const [range, setRange] = useState<Range>("This week");
+  const [overviewRange, setOverviewRange] =
+    useState<OverviewRange>("This week");
+
+  const [activityRange, setActivityRange] =
+    useState<ActivityRange>("This week");
+
   const [section, setSection] = useState<Section>("Overview");
 
   const [userName, setUserName] = useState<string>(() =>
@@ -79,10 +84,10 @@ export function App() {
     );
   }
 
-  const data = ranges[range];
+  const data = ranges[overviewRange];
 
   const totalSteps = stepEntries
-    .filter((entry) => isActivityInRange(entry.date, range))
+    .filter((entry) => isActivityInRange(entry.date, overviewRange))
     .reduce((total, entry) => total + entry.steps, 0);
 
   const today = new Date();
@@ -169,21 +174,21 @@ export function App() {
   ];
 
   const chartValues =
-    range === "This week"
+    overviewRange === "This week"
       ? weeklySteps
-      : range === "This month"
+      : overviewRange === "This month"
         ? monthlySteps
         : yearlySteps;
 
   const chartLabels =
-    range === "This week"
+    overviewRange === "This week"
       ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-      : range === "This month"
+      : overviewRange === "This month"
         ? monthlyLabels
         : yearlyLabels;
 
   const filteredActivities = activities.filter((activity) =>
-    isActivityInRange(activity.createdAt, range),
+    isActivityInRange(activity.createdAt, overviewRange),
   );
 
   const displayedMinutes = filteredActivities.reduce(
@@ -282,7 +287,7 @@ export function App() {
               calories={displayedCalories}
               activeDays={activeDays}
               activeDaysMessage={activeDaysMessage}
-              range={range}
+              range={overviewRange}
               goal={data.goal}
               values={chartValues}
               labels={chartLabels}
@@ -330,7 +335,18 @@ export function App() {
     <div className="app">
       <Sidebar section={section} setSection={setSection} />
       <main>
-        <AppHeader section={section} range={range} onRangeChange={setRange} userName={userName} />
+        <AppHeader
+          section={section}
+          range={section === "Activity" ? activityRange : overviewRange}
+          onRangeChange={(newRange) => {
+            if (section === "Activity") {
+              setActivityRange(newRange);
+            } else if (newRange !== "All time") {
+              setOverviewRange(newRange);
+            }
+          }}
+          userName={userName}
+        />
 
         {renderPage()}
       </main>
