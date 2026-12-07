@@ -22,12 +22,7 @@ function RecentActivity({
   const [activityType, setActivityType] = useState(activityOptions[0].name);
   const [duration, setDuration] = useState("");
   const [editingActivity, setEditingActivity] = useState<Activity | null>(null);
-  const [selectedFilter, setSelectedFilter] = useState("All");
 
-  const filteredActivities =
-    selectedFilter === "All"
-      ? activities
-      : activities.filter((activity) => activity.name === selectedFilter);
 
   function handleCloseForm() {
     setIsAddingActivity(false);
@@ -89,26 +84,7 @@ function RecentActivity({
           {isAddingActivity ? "Close" : "+ Add activity"}
         </button>
       </div>
-      <div className="activity-filters">
-        <button
-          className={`activity-filter${selectedFilter === "All" ? " active" : ""}`}
-          type="button"
-          onClick={() => setSelectedFilter("All")}
-        >
-          All
-        </button>
-
-        {activityOptions.map((activity) => (
-          <button
-            key={activity.name}
-            className={`activity-filter${selectedFilter === activity.name ? " active" : ""}`}
-            type="button"
-            onClick={() => setSelectedFilter(activity.name)}
-          >
-            {activity.name}
-          </button>
-        ))}
-      </div>
+      
       {isAddingActivity && (
         <form className="activity-form" onSubmit={handleSubmit}>
           <label>
@@ -151,7 +127,7 @@ function RecentActivity({
           </tr>
         </thead>
         <tbody>
-          {filteredActivities.map((activity) => (
+          {activities.map((activity) => (
             <tr key={activity.id}>
               <td>
                 <div className="activity-name">
