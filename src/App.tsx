@@ -187,16 +187,20 @@ export function App() {
         ? monthlyLabels
         : yearlyLabels;
 
-  const filteredActivities = activities.filter((activity) =>
-    isActivityInRange(activity.createdAt, overviewRange),
-  );
+ const filteredOverviewActivities = activities.filter((activity) =>
+  isActivityInRange(activity.createdAt, overviewRange),
+);
 
-  const displayedMinutes = filteredActivities.reduce(
+const filteredActivityPageActivities = activities.filter((activity) =>
+  isActivityInRange(activity.createdAt, activityRange),
+);
+
+  const displayedMinutes = filteredOverviewActivities.reduce(
     (sum, activity) => sum + activity.duration,
-    0,
+    0, 
   );
 
-  const displayedCalories = filteredActivities.reduce(
+  const displayedCalories = filteredOverviewActivities.reduce(
     (sum, activity) => sum + activity.calories,
     0,
   );
@@ -269,7 +273,7 @@ export function App() {
   }
 
   const activeDays = new Set(
-    filteredActivities.map((activity) =>
+    filteredOverviewActivities.map((activity) =>
       new Date(activity.createdAt).toDateString(),
     ),
   ).size;
@@ -281,7 +285,7 @@ export function App() {
         return (
           <>
             <Overview
-              activities={filteredActivities}
+              activities={filteredOverviewActivities}
               steps={totalSteps.toLocaleString("en-GB")}
               minutes={displayedMinutes}
               calories={displayedCalories}
@@ -300,7 +304,7 @@ export function App() {
             />
 
             <RecentActivity
-              activities={filteredActivities}
+              activities={filteredActivityPageActivities}
               activityOptions={activityOptions}
               onAddActivity={addActivity}
               onDeleteActivity={deleteActivity}
@@ -312,7 +316,7 @@ export function App() {
       case "Activity":
         return (
           <Activity
-            activities={activities}
+            activities={filteredActivityPageActivities}
             activityOptions={activityOptions}
             onAddActivity={addActivity}
             onDeleteActivity={deleteActivity}
