@@ -27,6 +27,36 @@ function Activity({
       ? activities
       : activities.filter((activity) => activity.name === selectedFilter);
 
+  const totalWorkouts = activities.length;
+
+  const totalDuration = activities.reduce(
+    (total, activity) => total + activity.duration,
+    0,
+  );
+
+  const totalCalories = activities.reduce(
+    (total, activity) => total + activity.calories,
+    0,
+  );
+
+  const activityCounts = activities.reduce<Record<string, number>>(
+    (counts, activity) => {
+      counts[activity.name] = (counts[activity.name] ?? 0) + 1;
+
+      return counts;
+    },
+    {},
+  );
+
+  const mostFrequentActivity = Object.entries(activityCounts).reduce(
+    (mostFrequent, current) =>
+      current[1] > mostFrequent[1] ? current : mostFrequent,
+    ["", 0],
+  );
+
+  const mostFrequentActivityName = mostFrequentActivity[0];
+  const mostFrequentActivityCount = mostFrequentActivity[1];
+
   return (
     <>
       <div className="activity-filters">
