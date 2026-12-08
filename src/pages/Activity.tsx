@@ -48,14 +48,19 @@ function Activity({
     {},
   );
 
-  const mostFrequentActivity = Object.entries(activityCounts).reduce(
-    (mostFrequent, current) =>
-      current[1] > mostFrequent[1] ? current : mostFrequent,
-    ["", 0],
-  );
+  console.log("Activity counts:", activityCounts);
+  console.log("Activities:", activities);
 
-  const mostFrequentActivityName = mostFrequentActivity[0];
-  const mostFrequentActivityCount = mostFrequentActivity[1];
+  const highestActivityCount = Math.max(...Object.values(activityCounts), 0);
+
+  const mostFrequentActivities = Object.entries(activityCounts)
+    .filter(([, count]) => count === highestActivityCount)
+    .map(([name]) => name);
+
+  const mostFrequentActivityName =
+    mostFrequentActivities.length > 1 ? `It's a tie! ${mostFrequentActivities.join(" + ")}` : mostFrequentActivities[0] || "";
+
+  const mostFrequentActivityCount = highestActivityCount;
 
   return (
     <>
