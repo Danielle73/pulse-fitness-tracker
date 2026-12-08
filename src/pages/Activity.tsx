@@ -67,6 +67,28 @@ function Activity({
         </div>
       </div>
 
+      <div className="stat-card">
+        <h3>Total duration</h3>
+        <p>{totalDuration}</p>
+        <span>Minutes exercised</span>
+      </div>
+
+      <div className="stat-card">
+        <h3>Calories burned</h3>
+        <p>{totalCalories.toLocaleString("en-GB")}</p>
+        <span>Estimated calories</span>
+      </div>
+
+      <div className="stat-card">
+        <h3>Most frequent activity</h3>
+        <p>{mostFrequentActivityName || "No activity yet"}</p>
+        <span>
+          {mostFrequentActivityCount > 0
+            ? `${mostFrequentActivityCount} workouts`
+            : "Log a workout to get started"}
+        </span>
+      </div>
+
       <div className="activity-filters">
         <button
           className={`activity-filter${selectedFilter === "All" ? " active" : ""}`}
