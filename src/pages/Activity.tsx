@@ -62,6 +62,11 @@ function Activity({
 
   const mostFrequentActivityCount = highestActivityCount;
 
+  const mostFrequentActivityDescription =
+  mostFrequentActivities.length > 1
+    ? `You done these workouts ${mostFrequentActivityCount} times`
+    : `You done this workout ${mostFrequentActivityCount} times`;
+
   return (
     <>
       <div className="activity-stats">
@@ -88,9 +93,7 @@ function Activity({
         <h3>Most frequent activity</h3>
         <p>{mostFrequentActivityName || "No activity yet"}</p>
         <span>
-          {mostFrequentActivityCount > 0
-            ? `${mostFrequentActivityCount} workouts`
-            : "Log a workout to get started"}
+          {mostFrequentActivityCount > 0 ? mostFrequentActivityDescription : "Log a workout to get started"}
         </span>
       </div>
 
