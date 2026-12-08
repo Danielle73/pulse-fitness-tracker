@@ -59,6 +59,14 @@ function Activity({
 
   return (
     <>
+      <div className="activity-stats">
+        <div className="stat-card">
+          <h3>Total workouts</h3>
+          <p>{totalWorkouts}</p>
+          <span>Workouts logged</span>
+        </div>
+      </div>
+
       <div className="activity-filters">
         <button
           className={`activity-filter${selectedFilter === "All" ? " active" : ""}`}
