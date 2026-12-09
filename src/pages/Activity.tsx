@@ -92,7 +92,11 @@ function Activity({
         <StatCard
           title="Most frequent activity"
           icon="♧"
-          value={mostFrequentActivityName || "No activity yet"}
+          value={
+            <span className="activity-most-frequent-value">
+              {mostFrequentActivityName || "No activity yet"}
+            </span>
+          }
           message={
             mostFrequentActivityCount > 0
               ? mostFrequentActivityDescription
