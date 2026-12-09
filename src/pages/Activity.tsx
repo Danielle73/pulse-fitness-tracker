@@ -1,5 +1,6 @@
 import { useState } from "react";
 import RecentActivity from "../components/dashboard/RecentActivity";
+import StatCard from "../components/dashboard/StatCard";
 import type {
   Activity as ActivityType,
   ActivityOption,
@@ -69,33 +70,36 @@ function Activity({
 
   return (
     <>
-      <div className="activity-stats">
-        <div className="stat-card">
-          <h3>Total workouts</h3>
-          <p>{totalWorkouts}</p>
-          <span>Workouts logged</span>
-        </div>
-      </div>
-
-      <div className="stat-card">
-        <h3>Total duration</h3>
-        <p>{totalDuration}</p>
-        <span>Minutes exercised</span>
-      </div>
-
-      <div className="stat-card">
-        <h3>Calories burned</h3>
-        <p>{totalCalories.toLocaleString("en-GB")}</p>
-        <span>Estimated calories</span>
-      </div>
-
-      <div className="stat-card">
-        <h3>Most frequent activity</h3>
-        <p>{mostFrequentActivityName || "No activity yet"}</p>
-        <span>
-          {mostFrequentActivityCount > 0 ? mostFrequentActivityDescription : "Log a workout to get started"}
-        </span>
-      </div>
+      <section className="kpis" aria-label="Activity summary">
+        <StatCard
+          title="Total workouts"
+          icon="✓"
+          value={totalWorkouts}
+          message="Workouts logged"
+        />
+        <StatCard
+          title="Total duration"
+          icon="◷"
+          value={totalDuration}
+          message="Minutes exercised"
+        />
+        <StatCard
+          title="Calories burned"
+          icon="♨"
+          value={totalCalories.toLocaleString("en-GB")}
+          message="Estimated calories"
+        />
+        <StatCard
+          title="Most frequent activity"
+          icon="♧"
+          value={mostFrequentActivityName || "No activity yet"}
+          message={
+            mostFrequentActivityCount > 0
+              ? mostFrequentActivityDescription
+              : "Log a workout to get started"
+          }
+        />
+      </section>
 
       <div className="activity-filters">
         <button
