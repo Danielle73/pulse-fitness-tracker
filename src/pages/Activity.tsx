@@ -5,6 +5,7 @@ import type {
   Activity as ActivityType,
   ActivityOption,
 } from "../types/activity";
+import ActivityBreakdown from "../components/dashboard/ActivityBreakdown";
 
 type ActivityProps = {
   activities: ActivityType[];
@@ -65,8 +66,12 @@ function Activity({
     return breakdown;
   }, {});
 
-  const breakdownItems = Object.entries(activityBreakdown);
-
+const breakdownItems = Object.entries(activityBreakdown).map(
+  ([name, totals]) => ({
+    name,
+    ...totals,
+  }),
+);
 
   const highestActivityCount = Math.max(
     ...Object.values(activityBreakdown).map((activity) => activity.count),
@@ -125,6 +130,8 @@ function Activity({
           }
         />
       </section>
+
+      <ActivityBreakdown activities={breakdownItems} />
 
       <div className="activity-filters">
         <button
