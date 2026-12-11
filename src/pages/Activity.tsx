@@ -68,21 +68,26 @@ function Activity({
   const breakdownItems = Object.entries(activityBreakdown);
 
 
-  const highestActivityCount = Math.max(...Object.values(activityCounts), 0);
+  const highestActivityCount = Math.max(
+    ...Object.values(activityBreakdown).map((activity) => activity.count),
+    0,
+  );
 
-  const mostFrequentActivities = Object.entries(activityCounts)
-    .filter(([, count]) => count === highestActivityCount)
+  const mostFrequentActivities = Object.entries(activityBreakdown)
+    .filter(([, activity]) => activity.count === highestActivityCount)
     .map(([name]) => name);
 
   const mostFrequentActivityName =
-    mostFrequentActivities.length > 1 ? `It's a tie! ${mostFrequentActivities.join(" + ")}` : mostFrequentActivities[0] || "";
+    mostFrequentActivities.length > 1
+      ? `It's a tie! ${mostFrequentActivities.join(" + ")}`
+      : mostFrequentActivities[0] || "";
 
   const mostFrequentActivityCount = highestActivityCount;
 
   const mostFrequentActivityDescription =
-  mostFrequentActivities.length > 1
-    ? `You done these workouts ${mostFrequentActivityCount} times`
-    : `You done this workout ${mostFrequentActivityCount} times`;
+    mostFrequentActivities.length > 1
+      ? `You done these workouts ${mostFrequentActivityCount} times`
+      : `You done this workout ${mostFrequentActivityCount} times`;
 
   return (
     <>
