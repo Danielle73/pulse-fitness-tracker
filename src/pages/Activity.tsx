@@ -40,17 +40,33 @@ function Activity({
     0,
   );
 
-  const activityCounts = activities.reduce<Record<string, number>>(
-    (counts, activity) => {
-      counts[activity.name] = (counts[activity.name] ?? 0) + 1;
+  const activityBreakdown = activities.reduce<
+    Record<
+      string,
+      {
+        count: number;
+        duration: number;
+        calories: number;
+      }
+    >
+  >((breakdown, activity) => {
+    const existingActivity = breakdown[activity.name] ?? {
+      count: 0,
+      duration: 0,
+      calories: 0,
+    };
 
-      return counts;
-    },
-    {},
-  );
+    breakdown[activity.name] = {
+      count: existingActivity.count + 1,
+      duration: existingActivity.duration + activity.duration,
+      calories: existingActivity.calories + activity.calories,
+    };
 
-  console.log("Activity counts:", activityCounts);
-  console.log("Activities:", activities);
+    return breakdown;
+  }, {});
+
+  const breakdownItems = Object.entries(activityBreakdown);
+
 
   const highestActivityCount = Math.max(...Object.values(activityCounts), 0);
 
