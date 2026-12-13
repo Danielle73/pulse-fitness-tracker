@@ -2,6 +2,7 @@ import StatCard from "../components/dashboard/StatCard";
 import TrendChart from "../components/dashboard/TrendChart";
 import type { Activity } from "../types/activity";
 import type { OverviewRange } from "../types/dashboard";
+import { activityColors } from "../utils/activityColors";
 
 type OverviewProps = {
   steps: string;
@@ -37,15 +38,6 @@ function Overview({
     },
     {} as Record<string, number>,
   );
-
-  const activityColors: Record<string, string> = {
-    Walking: "teal",
-    Running: "orange",
-    Cycling: "purple",
-    "Strength training": "blue",
-    Swimming: "pink",
-    Yoga: "yellow",
-  };
 
   const circumference = 2 * Math.PI * 53;
 
