@@ -658,6 +658,101 @@ th:last-child {
   font-size: 11px;
   font-weight: 750;
 }
+.activity-breakdown {
+  margin-bottom: 22px;
+}
+.activity-breakdown-table {
+  table-layout: fixed;
+}
+.activity-breakdown-table th {
+  padding-right: 14px;
+}
+.activity-breakdown-table td {
+  padding: 14px 14px 14px 0;
+}
+.activity-breakdown-table th:last-child,
+.activity-breakdown-table td:last-child {
+  padding-right: 0;
+  text-align: left;
+}
+.activity-breakdown-table thead th {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.activity-breakdown-table th:first-child {
+  width: 23%;
+}
+.activity-breakdown-table th:nth-child(2) {
+  width: 51%;
+}
+.activity-breakdown-table th:nth-child(3),
+.activity-breakdown-table th:nth-child(4) {
+  width: 13%;
+}
+.activity-breakdown-table tbody th {
+  padding: 14px 14px 14px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.activity-breakdown-name {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.activity-breakdown-metric {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.activity-breakdown-metric > span {
+  flex: 0 0 auto;
+}
+.activity-breakdown-value {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.activity-breakdown-bar {
+  height: 10px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #edf3f3;
+}
+.activity-breakdown-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--teal);
+  transition: width 200ms ease;
+}
+.activity-breakdown-bar span.orange {
+  background: #ff9f43;
+}
+.activity-breakdown-bar span.purple {
+  background: #7c6cf2;
+}
+.activity-breakdown-bar span.blue {
+  background: #4b9cf5;
+}
+.activity-breakdown-bar span.pink {
+  background: #f76c8e;
+}
+.activity-breakdown-bar span.yellow {
+  background: #ffcc00;
+}
+.activity-breakdown-empty {
+  color: var(--muted);
+}
 @media (max-width: 900px) {
   aside {
     width: 74px;
