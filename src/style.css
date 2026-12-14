@@ -216,7 +216,14 @@ h1 {
   letter-spacing: -0.05em;
 }
 .activity-most-frequent-value {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
   font-size: 20px;
+}
+.activity-most-frequent-trophy {
+  font-size: 17px;
+  line-height: 1;
 }
 .kpi-value small {
   color: var(--muted);
