@@ -120,6 +120,14 @@ const breakdownItems = Object.entries(activityBreakdown).map(
           icon="♧"
           value={
             <span className="activity-most-frequent-value">
+              {mostFrequentActivityName && (
+                <span
+                  className="activity-most-frequent-trophy"
+                  aria-hidden="true"
+                >
+                  🏆
+                </span>
+              )}
               {mostFrequentActivityName || "No activity yet"}
             </span>
           }
