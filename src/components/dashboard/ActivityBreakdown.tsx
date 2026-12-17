@@ -83,7 +83,7 @@ function ActivityBreakdown({ activities }: ActivityBreakdownProps) {
           {activities.length === 0 && (
             <tr>
               <td className="activity-breakdown-empty" colSpan={4}>
-                No activities yet.
+                No workouts recorded during this period
               </td>
             </tr>
           )}
