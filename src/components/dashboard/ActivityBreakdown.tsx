@@ -1,4 +1,5 @@
 import { activityColors } from "../../utils/activityColors";
+import { formatDuration } from "../../utils/formatters";
 
 type ActivityBreakdownItem = {
   name: string;
@@ -67,7 +68,7 @@ function ActivityBreakdown({ activities }: ActivityBreakdownProps) {
                   className="activity-breakdown-value"
                   aria-label={`${activity.duration} minutes`}
                 >
-                  {activity.duration}m
+                  {formatDuration(activity.duration)}
                 </span>
               </td>
               <td>
