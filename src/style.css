@@ -816,8 +816,41 @@ th:last-child {
   outline-offset: 2px;
 }
 .mood-face {
-  font-size: 30px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
   line-height: 1.2;
+}
+.mood-face-icon {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+.mood-face-pink {
+  color: #c95572;
+  background: #fff0f3;
+}
+.mood-face-orange {
+  color: #b16a18;
+  background: #fff1dd;
+}
+.mood-face-purple {
+  color: #5c4dcb;
+  background: #efedff;
+}
+.mood-face-blue {
+  color: #2874bd;
+  background: #e8f3ff;
+}
+.mood-face-teal {
+  color: var(--teal-dark);
+  background: #e6f8f4;
+}
+.mood-face-empty {
+  color: var(--muted);
+  background: #edf3f3;
 }
 .mood-status {
   min-height: 20px;
@@ -852,12 +885,6 @@ th:last-child {
   color: var(--muted);
   background: #f7f9fa;
   font-size: 10px;
-}
-.mood-history-day span:last-child {
-  min-height: 24px;
-  color: var(--ink);
-  font-size: 20px;
-  line-height: 1.2;
 }
 @media (max-width: 900px) {
   aside {
