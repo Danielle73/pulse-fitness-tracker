@@ -2,15 +2,57 @@ import { useEffect, useState } from "react";
 import { getStoredData, saveData } from "../utils/storage";
 
 const moods = [
-  { value: 1, face: "😞", label: "Rough" },
-  { value: 2, face: "😕", label: "Low" },
-  { value: 3, face: "😐", label: "Okay" },
-  { value: 4, face: "🙂", label: "Good" },
-  { value: 5, face: "😄", label: "Great" },
+  { value: 1, label: "Rough", tone: "pink" },
+  { value: 2, label: "Low", tone: "orange" },
+  { value: 3, label: "Okay", tone: "purple" },
+  { value: 4, label: "Good", tone: "blue" },
+  { value: 5, label: "Great", tone: "teal" },
 ] as const;
 
 type MoodValue = (typeof moods)[number]["value"];
 type MoodEntries = Record<string, MoodValue>;
+
+function MoodFace({ value }: { value: MoodValue }) {
+  const mouth = [
+    "M8 17 Q12 13 16 17",
+    "M8.5 16.5 Q12 15 15.5 16.5",
+    "M8 16 H16",
+    "M8 15 Q12 19 16 15",
+    "M7.5 14 Q12 20 16.5 14",
+  ][value - 1];
+
+  return (
+    <svg
+      aria-hidden="true"
+      className="mood-face-icon"
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" />
+      {value === 5 ? (
+        <>
+          <path
+            d="M7.5 10 Q9 8.5 10.5 10 M13.5 10 Q15 8.5 16.5 10"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeWidth="1.6"
+          />
+        </>
+      ) : (
+        <>
+          <circle cx="8.5" cy="10" r="0.8" fill="currentColor" />
+          <circle cx="15.5" cy="10" r="0.8" fill="currentColor" />
+        </>
+      )}
+      <path
+        d={mouth}
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="1.6"
+      />
+    </svg>
+  );
+}
 
 function getLocalDateKey(date: Date): string {
   const year = date.getFullYear();
@@ -65,8 +107,11 @@ function Wellness() {
               onClick={() => logMood(mood.value)}
               type="button"
             >
-              <span aria-hidden="true" className="mood-face">
-                {mood.face}
+              <span
+                aria-hidden="true"
+                className={`mood-face mood-face-${mood.tone}`}
+              >
+                <MoodFace value={mood.value} />
               </span>
               <span>{mood.label}</span>
             </button>
@@ -89,8 +134,11 @@ function Wellness() {
             return (
               <div className="mood-history-day" key={key}>
                 <span>{new Intl.DateTimeFormat("en", { weekday: "short" }).format(date)}</span>
-                <span aria-label={mood ? moods[mood - 1].label : "No check-in"}>
-                  {mood ? moods[mood - 1].face : "·"}
+                <span
+                  aria-label={mood ? moods[mood - 1].label : "No check-in"}
+                  className={`mood-face ${mood ? `mood-face-${moods[mood - 1].tone}` : "mood-face-empty"} mood-history-face`}
+                >
+                  {mood ? <MoodFace value={mood} /> : "·"}
                 </span>
               </div>
             );
