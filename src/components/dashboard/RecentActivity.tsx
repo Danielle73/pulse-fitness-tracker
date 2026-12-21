@@ -89,7 +89,7 @@ function RecentActivity({
           <p className="subtle">Your latest workouts</p>
         </div>
 
-        <button
+        {/* <button
           className="primary-button"
           onClick={() => {
             if (isAddingActivity) {
@@ -100,7 +100,37 @@ function RecentActivity({
           }}
         >
           {isAddingActivity ? "Close" : "+ Add activity"}
-        </button>
+        </button> */}
+
+        <div className="activity-history-controls">
+          {showSorting && (
+          <label>
+            Sort by
+            <select
+              value={sortOrder}
+              onChange={(event) => setSortOrder(event.target.value)}
+            >
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="longest">Longest duration</option>
+              <option value="shortest">Shortest duration</option>
+            </select>
+          </label>
+         )}
+
+          <button
+            className="primary-button"
+            onClick={() => {
+              if (isAddingActivity) {
+                handleCloseForm();
+              } else {
+                setIsAddingActivity(true);
+              }
+            }}
+          >
+            {isAddingActivity ? "Close" : "+ Add activity"}
+          </button>
+        </div>
       </div>
       
       {isAddingActivity && (
