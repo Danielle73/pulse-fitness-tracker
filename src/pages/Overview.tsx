@@ -98,9 +98,7 @@ function Overview({
             </div>
           </div>
           <div className="chart-wrap">
-            <TrendChart 
-            values={values} 
-            labels={labels} />
+            <TrendChart values={values} labels={labels} />
           </div>
           <div className="goal">
             <div className="goal-row">
@@ -149,37 +147,6 @@ function Overview({
                 );
               })}
 
-              {/* <circle
-                cx="80"
-                cy="80"
-                r="53"
-                stroke="#18a999"
-                strokeDasharray="120 333"
-              />
-              <circle
-                cx="80"
-                cy="80"
-                r="53"
-                stroke="#ff9f43"
-                strokeDasharray="88 333"
-                strokeDashoffset="-120"
-              />
-              <circle
-                cx="80"
-                cy="80"
-                r="53"
-                stroke="#7c6cf2"
-                strokeDasharray="68 333"
-                strokeDashoffset="-208"
-              />
-              <circle
-                cx="80"
-                cy="80"
-                r="53"
-                stroke="#4b9cf5"
-                strokeDasharray="57 333"
-                strokeDashoffset="-276"
-              /> */}
               <text className="donut-total" x="80" y="78">
                 {minutes}
               </text>
@@ -188,20 +155,6 @@ function Overview({
               </text>
             </svg>
             <div className="activity-list">
-              {/* {[
-                ["Walking", "104", "36%", "teal"],
-                ["Running", "76", "27%", "orange"],
-                ["Cycling", "58", "20%", "purple"],
-                ["Strength", "47", "17%", "blue"],
-              ].map(([name, minutes, percent, color]) => (
-                <div className="activity" key={name}>
-                  <i className={color} />
-                  <span>{name}</span>
-                  <small>{minutes} min</small>
-                  <b>{percent}</b>
-                </div>
-              ))} */}
-
               {Object.entries(exerciseBreakdown).map(([name, totalMinutes]) => {
                 const percentage = Math.round((totalMinutes / minutes) * 100);
 
