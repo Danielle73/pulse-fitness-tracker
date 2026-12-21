@@ -89,19 +89,6 @@ function RecentActivity({
           <p className="subtle">Your latest workouts</p>
         </div>
 
-        {/* <button
-          className="primary-button"
-          onClick={() => {
-            if (isAddingActivity) {
-              handleCloseForm();
-            } else {
-              setIsAddingActivity(true);
-            }
-          }}
-        >
-          {isAddingActivity ? "Close" : "+ Add activity"}
-        </button> */}
-
         <div className="activity-history-controls">
           {showSorting && (
           <label>
