@@ -23,6 +23,24 @@ function RecentActivity({
   const [duration, setDuration] = useState("");
   const [editingActivity, setEditingActivity] = useState<Activity | null>(null);
 
+  const [sortOrder, setSortOrder] = useState("newest");
+
+  const sortedActivities = [...activities].sort((a, b) => {
+    if (sortOrder === "newest") {
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    }
+    if (sortOrder === "oldest") {
+      return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+    }
+    if (sortOrder === "longest") {
+      return b.duration - a.duration;
+    }
+    if (sortOrder === "shortest") {
+      return a.duration - b.duration;
+    }
+
+    return 0;
+  });
 
   function handleCloseForm() {
     setIsAddingActivity(false);
