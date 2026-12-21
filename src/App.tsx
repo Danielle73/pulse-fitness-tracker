@@ -304,7 +304,7 @@ const filteredActivityPageActivities = activities.filter((activity) =>
             />
 
             <RecentActivity
-              activities={filteredActivityPageActivities}
+              activities={filteredOverviewActivities}
               activityOptions={activityOptions}
               onAddActivity={addActivity}
               onDeleteActivity={deleteActivity}
