@@ -262,6 +262,38 @@ h2 {
   color: var(--muted);
   font-size: 12px;
 }
+.activity-history-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.activity-history-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.activity-history-controls select {
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.activity-history-controls select:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
 .legend {
   display: flex;
   gap: 15px;
@@ -936,6 +968,9 @@ th:last-child {
   }
   .panel {
     padding: 18px;
+  }
+  .activity-history-controls {
+    flex-wrap: wrap;
   }
   .donut-area {
     gap: 12px;
