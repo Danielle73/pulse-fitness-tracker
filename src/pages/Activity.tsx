@@ -165,6 +165,7 @@ const breakdownItems = Object.entries(activityBreakdown).map(
       <RecentActivity
         activities={filteredActivities}
         activityOptions={activityOptions}
+        showSorting={true}
         onAddActivity={onAddActivity}
         onDeleteActivity={onDeleteActivity}
         onUpdateActivity={onUpdateActivity}
