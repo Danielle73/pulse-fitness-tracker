@@ -6,6 +6,7 @@ import { formatActivityDate } from "../../utils/formatters";
 type RecentActivityProps = {
   activities: Activity[];
   activityOptions: ActivityOption[];
+  showSorting?: boolean;
   onAddActivity: (activityType: string, duration: number) => void;
   onDeleteActivity: (id: number) => void;
   onUpdateActivity: (updatedActivity: Activity) => void;
@@ -14,6 +15,7 @@ type RecentActivityProps = {
 function RecentActivity({
   activities,
   activityOptions,
+  showSorting = false,
   onAddActivity,
   onDeleteActivity,
   onUpdateActivity,
@@ -91,19 +93,19 @@ function RecentActivity({
 
         <div className="activity-history-controls">
           {showSorting && (
-          <label>
-            Sort by
-            <select
-              value={sortOrder}
-              onChange={(event) => setSortOrder(event.target.value)}
-            >
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-              <option value="longest">Longest duration</option>
-              <option value="shortest">Shortest duration</option>
-            </select>
-          </label>
-         )}
+            <label>
+              Sort by
+              <select
+                value={sortOrder}
+                onChange={(event) => setSortOrder(event.target.value)}
+              >
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="longest">Longest duration</option>
+                <option value="shortest">Shortest duration</option>
+              </select>
+            </label>
+          )}
 
           <button
             className="primary-button"
@@ -119,7 +121,7 @@ function RecentActivity({
           </button>
         </div>
       </div>
-      
+
       {isAddingActivity && (
         <form className="activity-form" onSubmit={handleSubmit}>
           <label>
@@ -162,7 +164,7 @@ function RecentActivity({
           </tr>
         </thead>
         <tbody>
-          {activities.map((activity) => (
+          {sortedActivities.map((activity) => (
             <tr key={activity.id}>
               <td>
                 <div className="activity-name">
